@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teacher Appointment Website</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner container">
+    <div class="nav-start">
+      <div id="headerUserProfile">
+        <!-- populated dynamically when a student logs in -->
+      </div>
+ <div>
+      <img src="https://cdn-icons-png.flaticon.com/512/2942/2942095.png" alt="Student Teacher" style="height:60px"/>
+    </div>
+    <div class="brand">
+      <h1>Teacher Appointment Website</h1>
+      <p class="tag">Book & Manage Appointments Easily</p>
+    </div>
+    </div>
+   
+    
+    <nav class="nav">
+      <div id="userArea" style="display:flex;align-items:center;gap:8px">
+        <span id="userName" style="color:var(--muted);"></span>
+  <button id="editProfileBtn" class="nav-btn ghost" style="display:none;" onclick="openProfileEditor()">Edit Profile</button>
+        <button id="logoutBtn" class="nav-btn ghost" style="display:none;" onclick="logout()">Logout</button>
+      </div>
+      <button class="nav-btn" id="homeBtn" onclick="goHome()">Home</button>
+      <button class="nav-btn ghost" id="registerBtn" onclick="goRegister()">Register</button>
+      <button class="nav-btn" id="loginBtn" onclick="goLogin()">Login</button>
+      <button class="nav-btn" id="aboutBtn" onclick="showPage('about')">About</button>
+    </nav>
+  </div>
+</header>
+
+<!-- Notification area -->
+<div id="toast" class="toast hidden"></div>
+<!-- Loading overlay -->
+<div id="loadingOverlay" class="loading hidden"><div class="spinner"></div></div>
+
+<main>
+  <!-- Home -->
+  <section class="hero page active" id="home">
+    <div class="hero-inner container">
+      <div class="hero-copy">
+        <h2>Welcome to Our Appointment Portal</h2>
+        <p>A simple portal for students to book and teachers to manage appointments for research, projects, and consultations.</p>
+        <div class="hero-actions">
+          <button class="btn" onclick="goLogin()">Login</button>
+          <button class="btn ghost" onclick="goRegister()">Register</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="slideshow" id="heroSlideshow">
+          <img src="unnamed.jpg" class="slide active" alt="Slide 1" />
+          <img src="unnamed (1).jpg" class="slide" alt="Slide 2" />
+          <img src="unnamed (2).jpg" class="slide" alt="Slide 3" />
+          <img src="unnamed (3).jpg" class="slide" alt="Slide 4" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student About Modal (used by teacher to view student profile) -->
+  <div id="studentAboutModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeStudentAbout()">×</button>
+      <div id="studentAboutBody"></div>
+    </div>
+  </div>
+
+  <!-- Teacher About Modal (read-only, shown to students) -->
+  <div id="teacherAboutModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeTeacherAbout()">×</button>
+      <div id="teacherAboutBody"></div>
+    </div>
+  </div>
+
+  <!-- Profile Edit Modal -->
+  <div id="profileEditModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProfileEditor()">×</button>
+      <h3 style="text-align:center;margin-top:0">Edit Profile</h3>
+      <form id="profileEditForm" enctype="multipart/form-data">
+        <div class="field">
+          <label>Department</label>
+          <input type="text" name="department" />
+        </div>
+        <div class="field">
+          <label>University</label>
+          <input type="text" name="university" />
+        </div>
+        <div class="field teacher-only hidden">
+          <label>Designation</label>
+          <select name="designation">
+            <option value="">-- select --</option>
+            <option value="Professor">Professor</option>
+            <option value="Associate Professor">Associate Professor</option>
+            <option value="Assistant Professor">Assistant Professor</option>
+            <option value="Lecturer">Lecturer</option>
+          </select>
+        </div>
+        <div class="field teacher-only hidden">
+          <label>About Me</label>
+          <textarea name="about_me"></textarea>
+        </div>
+        <div class="field teacher-only hidden">
+          <label>Research Interest</label>
+          <textarea name="research_interest"></textarea>
+        </div>
+        <div class="field teacher-only hidden">
+          <label>Professional & Other Experiences</label>
+          <textarea name="experiences"></textarea>
+        </div>
+        <div class="field teacher-only hidden">
+          <label>Education</label>
+          <textarea name="education"></textarea>
+        </div>
+        <div class="field teacher-only hidden">
+          <label>Publications</label>
+          <textarea name="publications"></textarea>
+        </div>
+        <div class="field">
+          <label>Picture (avatar)</label>
+          <input type="file" name="avatar" accept="image/*" />
+        </div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" type="submit">Save</button>
+          <button type="button" class="btn ghost" onclick="closeProfileEditor()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Page -->
+  <section class="container page hidden" id="login">
+    <div class="auth-card">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label>User Type</label>
+          <select name="userType">
+            <option value="">-- select --</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" required />
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit">Login</button>
+          <button type="button" class="btn ghost" onclick="goHome()">Back</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Register Page -->
+  <section class="container page hidden" id="register">
+    <div class="auth-card">
+      <h2>Register</h2>
+      <form id="registerForm">
+        <div class="field">
+          <label>User Type</label>
+          <select name="userType" id="registerType" required>
+            <option value="">-- select --</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Name</label>
+          <input type="text" name="name" required />
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" required />
+        </div>
+
+        <div class="field">
+          <label>Department</label>
+          <input type="text" name="department" required />
+        </div>
+
+        <div class="field teacher-only hidden">
+          <label>Designation</label>
+          <select name="designation">
+            <option value="">-- select --</option>
+            <option value="Professor">Professor</option>
+            <option value="Associate Professor">Associate Professor</option>
+            <option value="Assistant Professor">Assistant Professor</option>
+            <option value="Lecturer">Lecturer</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>University</label>
+          <input type="text" name="university" />
+        </div>
+
+        <div class="field">
+          <label>Picture (avatar)</label>
+          <input type="file" name="avatar" accept="image/*" />
+        </div>
+
+        <div class="field student-only hidden">
+          <label>Session</label>
+          <input type="text" name="session" />
+        </div>
+
+        <div class="field student-only hidden">
+          <label>Student ID</label>
+          <input type="text" name="studentId" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Register</button>
+          <button type="button" class="btn ghost" onclick="goHome()">Back</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Student Page -->
+  <section class="container page hidden" id="studentAppointments">
+    <div class="card">
+      <form id="appointmentForm">
+        <div class="grid-2">
+          <div class="field">
+            <div id="studentInlineProfile" class="student-inline-profile" style="margin-bottom:8px"></div>
+            
+            <label>Select Teacher</label>
+            <!-- IMPORTANT: option values should be teacher IDs (numeric) from your DB. -->
+            <select id="selectTeacher" name="teacher" required>
+              <option value="">-- select --</option>
+            </select>
+          </div>
+          <div class="field saveme">
+            <label>Date & Time</label>
+            <input name="time" type="datetime-local" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Reason / Topic</label>
+          <textarea name="reason" placeholder="Briefly describe what you'd like to discuss"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Book Appointment</button>
+          <button type="button" class="btn ghost" onclick="goHome()">Back</button>
+        </div>
+  </form>
+  <h3 style="margin-top:16px">Your Appointments</h3>
+  <div id="studentAppointmentsList" class="student-appt-list"></div>
+    </div>
+  </section>
+
+  <!-- Teacher Page -->
+  <section class="container page hidden" id="teacherAppointments">
+    <div class="card">
+      <div id="teacherProfile" class="teacher-profile" style="margin-bottom:12px"></div>
+      <h2>Teacher — Appointments</h2>
+      <ul id="teacherAppointmentsList"></ul>
+      <!-- Back/Home button removed for teacher page per request -->
+    </div>
+  </section>
+
+  <!-- About Page -->
+  <section class="container page hidden" id="about">
+    <header style="text-align:center;margin-bottom:18px">
+      <h2 class="about-headline">Teacher Appointment Portal</h2>
+    </header>
+
+    <div class="about-grid">
+      <div class="card">
+        <h3>1. What is Teacher Appointment Portal?</h3>
+        <p>Teacher Appointment Portal is a modern online platform designed to connect qualified teachers with schools and institutions efficiently. It helps educational organizations to find the right teachers quickly and manage recruitment in one place.</p>
+      </div>
+
+      <div class="card">
+        <h3>2. Our Mission</h3>
+        <p>To simplify the teacher hiring process through technology, ensuring transparency, fairness, and easy access for both schools and educators.</p>
+      </div>
+
+      <div class="card">
+        <h3>3. Why Use This Portal?</h3>
+        <ul>
+          <li><strong>Easy Application:</strong> Teachers can apply for jobs from anywhere, anytime.</li>
+          <li><strong>Verified Listings:</strong> Schools and institutions are verified for authenticity.</li>
+          <li><strong>Time Saving:</strong> No more paperwork or long queues — everything is digital.</li>
+          <li><strong>Instant Updates:</strong> Get notified instantly about job openings and results.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4. Benefits for Users</h3>
+        <p>Teachers can build professional profiles and showcase qualifications. Schools can review applications and schedule interviews seamlessly. Reduces manual errors and ensures faster communication.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;text-align:center">
+      <button class="btn ghost" onclick="goHome()">Back</button>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

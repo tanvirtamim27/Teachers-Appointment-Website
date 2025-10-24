@@ -1,0 +1,282 @@
+:root {
+  --deep:#04132b;
+  --card:#0b2540;
+  --accent:#4fd1c5;
+  --muted:#9fb3c8;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--deep);
+  
+  color: #e6f2ff;
+
+ 
+}
+
+.container { width: 100%;
+  max-width: 1400px;  margin: 0 auto; padding: 20px; }
+.hidden { display: none; }
+
+/* Header */
+.site-header { background: rgba(0,0,0,0.3); padding: 10px 0; }
+.header-inner { display:flex; align-items:center; justify-content:space-between; }
+.brand h1 { font-size:20px; margin:0; }
+.brand .tag { font-size:13px; color:var(--muted); }
+.nav .nav-btn { background:transparent; border:1px solid #555; color:white; padding:6px 10px; border-radius:8px; margin-left:5px; cursor:pointer; }
+.nav .nav-btn.ghost { color:var(--muted); }
+
+/* Navbar link sizing and hover highlight */
+.nav .nav-btn { font-size:15px; transition: background-color 180ms ease, color 180ms ease, transform 120ms ease; }
+.nav .nav-btn:hover { background: rgba(79,209,197,0.12); color: var(--accent); transform: translateY(-2px); }
+
+.nav .nav-btn:active { transform: translateY(0); }
+
+.nav-start{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+/* header user profile (top-left) */
+#headerUserProfile { display:none; }
+#headerUserProfile { display:none; margin-right:12px; }
+#headerUserProfile .header-avatar { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.06); cursor:pointer; }
+#headerUserProfile .header-avatar:hover { transform: translateY(-2px); }
+
+/* inline student profile inside booking card */
+.student-inline-profile { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.student-inline-profile .avatar { width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.06); }
+/* Avatar */
+.avatar {
+  width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.06);
+}
+.header-inner { display:flex; align-items:center; justify-content:space-between; }
+
+/* Modal */
+.modal { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:3000; }
+.modal.hidden { display:none; }
+.modal-content { background:var(--card); padding:20px; border-radius:12px; width:320px; color:inherit; position:relative; }
+.modal-close { position:absolute; top:8px; right:8px; background:transparent; border:none; color:var(--muted); font-size:20px; cursor:pointer }
+.modal .avatar { width:96px; height:96px; display:block; margin:0 auto 12px auto; }
+.modal h3 { text-align:center; margin-bottom:6px }
+.modal p { text-align:center; color:var(--muted); }
+
+/* Student profile area on student page */
+.student-profile { display:flex; align-items:center; gap:12px; }
+.student-profile .avatar { width:72px; height:72px; border-radius:50%; border:2px solid rgba(255,255,255,0.06); }
+.student-profile .info { color:inherit; }
+.student-profile .info h3 { margin:0; }
+.student-profile .info h3 { font-size:20px; font-weight:700; line-height:1.1; }
+.student-profile .info p { margin:0; color:var(--muted); }
+/* Hero */
+.hero { padding:40px 0; }
+.hero-inner { display:flex; align-items:center; gap:30px; }
+.hero-copy h2 { font-size:32px; margin-bottom:8px; }
+.hero-copy p { margin-bottom:14px; color:var(--muted); }
+.hero-actions .btn { margin-right:10px; }
+.hero-image img { width:100%; max-width:600px; max-height: 450px; border-radius:12px; }
+.hero-image{
+  flex: 1;
+}
+
+/* Slideshow styles */
+.slideshow { position: relative; width:100%; max-width:600px; height:360px; border-radius:12px; overflow:hidden; }
+.slideshow .slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity 0.8s ease, transform 5s ease; border-radius:12px; }
+.slideshow .slide.active { opacity:1; transform: scale(1.03); }
+.slideshow:hover .slide { animation-play-state: paused; }
+
+/* Hero heading sliding animation - from left, eye-catching */
+.hero-copy { overflow: hidden; }
+.hero-copy h2 {
+  font-size:38px;
+  line-height:1.05;
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Continuous left-right animation (infinite) */
+.slide-in {
+  display: inline-block;
+  transform: translateX(0);
+  animation: slideLR 4s ease-in-out infinite;
+}
+
+@keyframes slideLR {
+  0% { transform: translateX(-25%); }
+  50% { transform: translateX(25%); }
+  100% { transform: translateX(-25%); }
+}
+
+/* Pause animation on hover */
+.slide-in:hover { animation-play-state: paused; }
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .slide-in { animation: none !important; }
+}
+
+/* Fullscreen variant for student about modal */
+#studentAboutModal { align-items:stretch; }
+#studentAboutModal .modal-content { width:100%; max-width:1100px; height:100%; margin:0; border-radius:0; overflow:auto; display:flex; flex-direction:column; }
+#studentAboutModal .modal-content .modal-close { top:10px; right:10px; }
+.about-header { display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.03); }
+.about-back { background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); padding:8px 10px; border-radius:8px; cursor:pointer; }
+.about-back:hover { background: rgba(255,255,255,0.02); color:var(--accent); }
+.about-body-wrap { padding:18px; overflow:auto; }
+.about-body-wrap .avatar { width:120px; height:120px; border-radius:50%; display:block; margin:0 auto 12px auto; }
+.about-meta { max-width:980px; margin:0 auto; color:var(--muted); line-height:1.6; }
+
+/* Modal action bar inside About modal */
+.about-actionbar { display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
+.about-actionbar .btn { padding:8px 12px; }
+.about-actionbar .btn.ghost { background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); }
+
+/* Fullscreen profile editor */
+#profileEditModal .modal-content { width:95%; max-width:1100px; height:92%; overflow:auto; border-radius:10px; }
+
+/* Teacher profile centered big avatar */
+.teacher-profile { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.teacher-profile .avatar { width:140px; height:140px; border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.06); }
+.teacher-profile .info { text-align:center; }
+.teacher-profile .info h2 { margin:0; font-size:22px; }
+.teacher-profile .info p { margin:0; color:var(--muted); }
+
+/* Card */
+.auth-card, .card {
+  background: var(--card);
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+/* About page: arrange into 4 cards and remove heavy shadows for clarity */
+.about-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+.about-grid .card { background:transparent; border:1px solid rgba(255,255,255,0.04); box-shadow:none; padding:18px; }
+
+/* Make About card headings consistent and readable */
+.about-grid .card h3 { font-size:18px; margin:0 0 8px 0; color:#e6f2ff; }
+.about-grid .card p, .about-grid .card ul { color: var(--muted); line-height:1.5; }
+
+/* Ensure the About page main headline has no shadow or glow and is visually subdued */
+#about h2, #about h2 * { text-shadow: none !important; box-shadow: none !important; filter: none !important; }
+/* More specific rule for the headline element we use; tones down prominence */
+.about-headline {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  margin: 0;
+  color: var(--muted);
+  opacity: 0.95; /* slightly softened */
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.field { margin:10px 0; }
+.field label { display:block; margin-bottom:6px; }
+input, select, textarea {
+  width:100%; padding:10px; border-radius:8px;
+  border:1px solid #333; background:rgba(255,255,255,0.03); color:inherit;
+}
+textarea { min-height:80px; }
+.saveme {
+  margin-top: 65px;
+}
+/* Better focus and suggestion background for accessibility */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(79,209,197,0.08);
+  background: rgba(79,209,197,0.06); /* subtle green-tint to indicate focus */
+}
+
+/* Improve option and select readability (may be browser-dependent) */
+select { color: inherit; background: rgba(255,255,255,0.03); }
+select option { background: var(--deep); color: #e6f2ff; }
+select option:checked, select option[selected] { background: rgba(79,209,197,0.12); color: #06121a; }
+
+/* Autofill/suggestion background (Chrome / WebKit) */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px rgba(79,209,197,0.06) inset !important;
+  box-shadow: 0 0 0 1000px rgba(79,209,197,0.06) inset !important;
+  -webkit-text-fill-color: #e6f2ff !important;
+}
+
+/* Placeholder color clearer */
+::placeholder { color: rgba(230,242,255,0.6); }
+.form-actions { display:flex; gap:10px; margin-top:10px; }
+.btn { background:var(--accent); border:none; padding:10px 14px; border-radius:8px; cursor:pointer; }
+.btn.ghost { background:transparent; border:1px solid #555; color:var(--muted); }
+
+/* Grid */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+/* Student appointment card list */
+.student-appt-list { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+.student-appt-card { display:block; padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); }
+.student-appt-top { display:flex; gap:12px; align-items:flex-start; }
+.student-appt-left { display:flex; gap:12px; align-items:center; }
+.student-appt-left .appt-avatar .avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+.student-appt-meta .appt-name { font-weight:700; font-size:1.05rem; }
+.student-appt-meta .appt-uni { color:var(--muted); font-size:0.95rem; }
+.student-appt-right { margin-left:auto; text-align:right; min-width:160px; }
+.student-appt-right .appt-time { color:var(--muted); font-size:0.95rem; margin-bottom:6px; }
+.student-appt-right .appt-message { color:rgba(255,255,255,0.9); margin-bottom:6px; }
+.student-appt-right .appt-status { font-weight:600; }
+.student-appt-card .sticker { margin-top:10px; background:rgba(79,209,197,0.06); padding:8px 10px; border-radius:8px; }
+.student-appt-card .feedback { margin-top:10px; background:rgba(255,0,0,0.04); padding:8px 10px; border-radius:8px; }
+
+@media (max-width:720px) {
+  .student-appt-top { flex-direction:column; align-items:flex-start; }
+  .student-appt-right { text-align:left; min-width:0; margin-left:0; }
+}
+
+/* New appointment card structure */
+.student-appt-card { padding:14px; }
+.appt-title { font-size:1rem; margin-bottom:8px; color:#e6f2ff; }
+.appt-title strong { font-weight:700; }
+.appt-body { white-space:pre-wrap; color:rgba(230,242,255,0.9); margin-bottom:8px; }
+.appt-footer { border-top:1px dashed rgba(255,255,255,0.03); padding-top:8px; display:flex; flex-direction:column; gap:6px; }
+.appt-status { font-weight:700; }
+.appt-feedback { color:var(--muted); font-size:0.95rem; }
+
+/* Appointment list */
+#teacherAppointmentsList li {
+  background:rgba(255,255,255,0.05);
+  margin-bottom:8px; padding:10px;
+  border-radius:8px;
+  list-style:none;
+}
+.appt-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.appt-pic { flex: 0 0 80px; display:flex; align-items:center; justify-content:center; }
+.appt-avatar .avatar, .appt-pic .avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+.appt-info { flex: 1 1 auto; display:flex; flex-direction:column; gap:4px; color:inherit; padding:0 12px; }
+.appt-actions { flex: 0 0 240px; display:flex; gap:8px; justify-content:flex-end; }
+.appt-name { font-weight:700; }
+.appt-uni { color:var(--muted); font-size:0.95em; }
+.appt-time { color:var(--muted); font-size:0.9em; }
+.appt-message { margin-top:6px; color:rgba(255,255,255,0.85); }
+.appt-status { margin-top:6px; font-size:0.9em; }
+.appt-actions { display:flex; gap:8px; flex:0 0 auto; }
+.appt-actions button { padding:8px 10px; border-radius:8px; }
+
+/* Responsive: stack columns on smaller screens */
+@media (max-width: 720px) {
+  .appt-row { flex-direction:column; align-items:flex-start; }
+  .appt-pic { flex: 0 0 auto; }
+  .appt-actions { width:100%; justify-content:flex-start; margin-top:8px; }
+  .appt-info { padding:0; }
+}
+
+/* Toast notification */
+.toast { position:fixed; right:20px; bottom:20px; background:rgba(0,0,0,0.8); color:white; padding:12px 16px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.4); z-index:2000; }
+.toast.hidden { display:none; }
+
+/* Loading overlay */
+.loading { position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:1500; }
+.loading.hidden { display:none; }
+.spinner { width:48px; height:48px; border-radius:50%; border:6px solid rgba(255,255,255,0.15); border-top-color:var(--accent); animation:spin 1s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }

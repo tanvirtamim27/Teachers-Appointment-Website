@@ -1,0 +1,67 @@
+[15-Oct-2025 18:47:56 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: feedback in D:\Tamim\Web-programming\Html\api\respond.php:44
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\respond.php(44): PDO->prepare('UPDATE appointm...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\respond.php on line 44
+[15-Oct-2025 18:48:00 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: feedback in D:\Tamim\Web-programming\Html\api\respond.php:44
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\respond.php(44): PDO->prepare('UPDATE appointm...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\respond.php on line 44
+[15-Oct-2025 18:48:14 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: feedback in D:\Tamim\Web-programming\Html\api\respond.php:44
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\respond.php(44): PDO->prepare('UPDATE appointm...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\respond.php on line 44
+[15-Oct-2025 18:48:20 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: feedback in D:\Tamim\Web-programming\Html\api\respond.php:44
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\respond.php(44): PDO->prepare('UPDATE appointm...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\respond.php on line 44
+[15-Oct-2025 18:49:04 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: feedback in D:\Tamim\Web-programming\Html\api\respond.php:48
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\respond.php(48): PDO->prepare('UPDATE appointm...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\respond.php on line 48
+[15-Oct-2025 18:49:45 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: a.feedback in D:\Tamim\Web-programming\Html\api\load_student_appointments.php:23
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\load_student_appointments.php(23): PDO->prepare('SELECT a.id, a....')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\load_student_appointments.php on line 23
+[15-Oct-2025 19:14:57 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: a.feedback in D:\Tamim\Web-programming\Html\api\load_student_appointments.php:23
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\load_student_appointments.php(23): PDO->prepare('SELECT a.id, a....')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\load_student_appointments.php on line 23
+[15-Oct-2025 19:19:50 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: a.feedback in D:\Tamim\Web-programming\Html\api\load_student_appointments.php:23
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\load_student_appointments.php(23): PDO->prepare('SELECT a.id, a....')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\load_student_appointments.php on line 23
+[15-Oct-2025 19:26:35 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: feedback in D:\Tamim\Web-programming\Html\api\respond.php:44
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\respond.php(44): PDO->prepare('UPDATE appointm...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\respond.php on line 44
+[15-Oct-2025 19:26:37 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: feedback in D:\Tamim\Web-programming\Html\api\respond.php:44
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\respond.php(44): PDO->prepare('UPDATE appointm...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\respond.php on line 44
+[15-Oct-2025 19:42:50 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 no such column: university in D:\Tamim\Web-programming\Html\api\current_user.php:12
+Stack trace:
+#0 D:\Tamim\Web-programming\Html\api\current_user.php(12): PDO->prepare('SELECT id,name,...')
+#1 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\current_user.php on line 12
+[16-Oct-2025 09:07:31 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatetruecolor() in D:\Tamim\Web-programming\Html\api\register.php:57
+Stack trace:
+#0 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\register.php on line 57
+[16-Oct-2025 09:07:35 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatetruecolor() in D:\Tamim\Web-programming\Html\api\register.php:57
+Stack trace:
+#0 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\register.php on line 57
+[16-Oct-2025 09:07:43 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatetruecolor() in D:\Tamim\Web-programming\Html\api\register.php:57
+Stack trace:
+#0 {main}
+  thrown in D:\Tamim\Web-programming\Html\api\register.php on line 57
